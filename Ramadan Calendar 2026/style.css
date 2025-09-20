@@ -1,0 +1,209 @@
+ :root {
+            --bg-color: #f8f9fa;
+            --primary-color: #0c2d48;
+            --secondary-color: #b1d4e0;
+            --accent-color: #d4af37; /* Gold accent */
+            --text-color: #212529;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Lora', serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 0;
+        }
+
+        .container-fluid {
+            max-width: 1200px;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-subtitle {
+            font-size: 1.25rem;
+            color: #6c757d;
+        }
+
+        .mosque-icon {
+            color: var(--accent-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .calendar-day {
+            background-color: var(--card-bg);
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .calendar-day::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 50%);
+            transform: scale(0);
+            transition: transform 0.5s ease;
+            z-index: 1;
+        }
+
+        .calendar-day:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-day:hover::before {
+            transform: scale(1);
+        }
+        
+        .day-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+            z-index: 2;
+        }
+
+        .day-date {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+            z-index: 2;
+        }
+        
+        .calendar-day.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 15px rgba(12, 45, 72, 0.2);
+            transform: translateY(-5px) scale(1.02);
+        }
+        
+        .calendar-day.active .day-number,
+        .calendar-day.active .day-date {
+            color: white;
+        }
+        
+        .calendar-day.active::after {
+            content: 'Today';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 2px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        .prayer-times-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-top: 2.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .prayer-times-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.75rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .prayer-location {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+        }
+
+        .prayer-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .prayer-time:last-child {
+            border-bottom: none;
+        }
+
+        .prayer-name {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+        
+        .prayer-value {
+            font-family: 'Lora', serif;
+            font-weight: 500;
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+        }
+        .modal-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-top-left-radius: 11px;
+            border-top-right-radius: 11px;
+        }
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .modal-body {
+            font-size: 1.1rem;
+            padding: 2rem;
+        }
+        .close {
+            color: white;
+            opacity: 0.9;
+        }
